@@ -1,0 +1,124 @@
+/* 
+ * Sushi Bar Simulator - Main Stylesheet
+ * Simple styling for our sushi game
+ */
+
+/* Root styling - background color for all screens */
+.root {
+    -fx-background-color: #FFF8E7;
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+}
+
+/* Regular button styling */
+.button {
+    -fx-background-color: #FA8072;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-background-radius: 5px;
+}
+
+.button:hover {
+    -fx-background-color: #E76F61;
+}
+
+.button:pressed {
+    -fx-background-color: #D45D4F;
+}
+
+.button:disabled {
+    -fx-background-color: #CCCCCC;
+    -fx-text-fill: #666666;
+}
+
+/* Ingredient button styling - green color */
+.ingredient-button {
+    -fx-background-color: #2E8B57;
+    -fx-text-fill: white;
+    -fx-min-width: 80px;
+    -fx-min-height: 50px;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5px;
+}
+
+.ingredient-button:hover {
+    -fx-background-color: #267349;
+}
+
+.ingredient-button:pressed {
+    -fx-background-color: #1E5C3A;
+}
+
+.ingredient-button:disabled {
+    -fx-background-color: #AAAAAA;
+    -fx-text-fill: #666666;
+}
+
+/* Label styling */
+.label {
+    -fx-text-fill: #3E2723;
+}
+
+/* Currency label - gold color, bigger text */
+.currency-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B8860B;
+}
+
+/* Patience label */
+.patience-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Panel styling - white box with border */
+.panel {
+    -fx-padding: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Preparation mat - brown wooden look */
+.preparation-mat {
+    -fx-background-color: #8B4513;
+    -fx-padding: 15px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-color: #654321;
+    -fx-border-width: 3px;
+}
+
+/* Progress bar styling */
+.progress-bar {
+    -fx-accent: #4CAF50;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #DDDDDD;
+    -fx-background-radius: 5px;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #4CAF50;
+    -fx-background-radius: 5px;
+}
+
+/* Title text */
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3E2723;
+}
+
+/* Subtitle text */
+.subtitle {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5D4037;
+}

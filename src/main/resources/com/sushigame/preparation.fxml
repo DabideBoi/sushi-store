@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- 
+    Screen 1: Sushi Preparation Screen Layout
+    Structure: JavaFX Frame -> BorderPane
+               SushiPane -> BorderPane
+               OrderdetailsPane -> BorderPane (top)
+               PreparationPane -> BorderPane (center)
+    
+    Based on layout reference: 9U7OIUx3.jpeg
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sushigame.controller.PreparationController"
+            prefWidth="800" prefHeight="600"
+            styleClass="root">
+    
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+    
+    <!-- SushiPane -> BorderPane (main content area) -->
+    <center>
+        <BorderPane fx:id="sushiPane" styleClass="panel">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- OrderdetailsPane -> BorderPane (top section with order info) -->
+            <top>
+                <BorderPane fx:id="orderDetailsPane" styleClass="order-details-pane"
+                            style="-fx-background-color: #f5deb3; -fx-background-radius: 5;">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <!-- Left side: PatiencePane and OrderPane -->
+                    <left>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <!-- PatiencePane -> FlowPane -->
+                            <FlowPane fx:id="patiencePane" styleClass="patience-pane" 
+                                      prefWidth="150" prefHeight="80" alignment="CENTER"
+                                      style="-fx-background-color: #d4a5a5; -fx-background-radius: 5;">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label fx:id="patienceLabel" text="Patience: 100%" styleClass="patience-label"/>
+                                    <ProgressBar fx:id="patienceBar" progress="1.0" prefWidth="100"/>
+                                </VBox>
+                            </FlowPane>
+                            
+                            <!-- OrderPane -> FlowPane -->
+                            <FlowPane fx:id="orderPane" styleClass="order-pane"
+                                      prefWidth="150" prefHeight="80" alignment="CENTER"
+                                      style="-fx-background-color: #e8c49a; -fx-background-radius: 5;">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Button fx:id="receiptButton" text="View Order" onAction="#handleViewReceipt"/>
+                                </VBox>
+                            </FlowPane>
+                        </HBox>
+                    </left>
+                    
+                    <!-- Right side: CustomerPane and ServePane -->
+                    <right>
+                        <HBox spacing="15" alignment="CENTER_RIGHT">
+                            <!-- CustomerPane -> FlowPane -->
+                            <FlowPane fx:id="customerPane" styleClass="customer-pane"
+                                      prefWidth="150" prefHeight="80" alignment="CENTER"
+                                      style="-fx-background-color: #8b6fad; -fx-background-radius: 5;">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label fx:id="currencyLabel" text="\$50" styleClass="currency-label" 
+                                           style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+                                </VBox>
+                            </FlowPane>
+                            
+                            <!-- ServePane -> FlowPane -->
+                            <FlowPane fx:id="servePane" styleClass="serve-pane"
+                                      prefWidth="100" prefHeight="80" alignment="CENTER"
+                                      style="-fx-background-color: #b0b0b0; -fx-background-radius: 5;">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Button fx:id="serveButton" text="Serve" disable="true" onAction="#handleServe" 
+                                            style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                                </VBox>
+                            </FlowPane>
+                        </HBox>
+                    </right>
+                </BorderPane>
+            </top>
+            
+            <!-- PreparationPane -> BorderPane (center section with ingredients and prep mat) -->
+            <center>
+                <BorderPane fx:id="preparationPane" styleClass="preparation-pane"
+                            style="-fx-background-color: #c8c8e0; -fx-background-radius: 5;">
+                    <padding>
+                        <Insets top="20" right="15" bottom="15" left="15"/>
+                    </padding>
+                    
+                    <center>
+                        <VBox spacing="15" alignment="TOP_CENTER">
+                            <!-- Row 1: First 5 ingredient panes -->
+                            <HBox spacing="15" alignment="CENTER">
+                                <!-- IngredientPane01 -> FlowPane (Rice) -->
+                                <FlowPane fx:id="ingredientPane01" styleClass="ingredient-pane"
+                                          prefWidth="110" prefHeight="90" alignment="CENTER"
+                                          style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                    <VBox alignment="CENTER" spacing="5">
+                                        <Button fx:id="riceButton" text="Rice" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                        <Label fx:id="riceStock" text="20"/>
+                                    </VBox>
+                                </FlowPane>
+                                
+                                <!-- IngredientPane02 -> FlowPane (Salmon) -->
+                                <FlowPane fx:id="ingredientPane02" styleClass="ingredient-pane"
+                                          prefWidth="110" prefHeight="90" alignment="CENTER"
+                                          style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                    <VBox alignment="CENTER" spacing="5">
+                                        <Button fx:id="salmonButton" text="Salmon" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                        <Label fx:id="salmonStock" text="15"/>
+                                    </VBox>
+                                </FlowPane>
+                                
+                                <!-- IngredientPane03 -> FlowPane (Tuna) -->
+                                <FlowPane fx:id="ingredientPane03" styleClass="ingredient-pane"
+                                          prefWidth="110" prefHeight="90" alignment="CENTER"
+                                          style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                    <VBox alignment="CENTER" spacing="5">
+                                        <Button fx:id="tunaButton" text="Tuna" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                        <Label fx:id="tunaStock" text="15"/>
+                                    </VBox>
+                                </FlowPane>
+                                
+                                <!-- IngredientPane04 -> FlowPane (Shrimp) -->
+                                <FlowPane fx:id="ingredientPane04" styleClass="ingredient-pane"
+                                          prefWidth="110" prefHeight="90" alignment="CENTER"
+                                          style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                    <VBox alignment="CENTER" spacing="5">
+                                        <Button fx:id="shrimpButton" text="Shrimp" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                        <Label fx:id="shrimpStock" text="15"/>
+                                    </VBox>
+                                </FlowPane>
+                                
+                                <!-- IngredientPane05 -> FlowPane (Crab) -->
+                                <FlowPane fx:id="ingredientPane05" styleClass="ingredient-pane"
+                                          prefWidth="110" prefHeight="90" alignment="CENTER"
+                                          style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                    <VBox alignment="CENTER" spacing="5">
+                                        <Button fx:id="crabButton" text="Crab" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                        <Label fx:id="crabStock" text="10"/>
+                                    </VBox>
+                                </FlowPane>
+                            </HBox>
+                            
+                            <!-- Row 2: PreparePane (left) and remaining 4 ingredients (right) -->
+                            <HBox spacing="15" alignment="TOP_LEFT">
+                                <!-- PreparePane -> FlowPane (large preparation mat area) -->
+                                <FlowPane fx:id="preparePane" styleClass="prepare-pane"
+                                          prefWidth="350" prefHeight="200" alignment="CENTER"
+                                          style="-fx-background-color: #7ec8c8; -fx-background-radius: 5;">
+                                    <padding>
+                                        <Insets top="15" right="15" bottom="15" left="15"/>
+                                    </padding>
+                                    <VBox spacing="10" alignment="CENTER">
+                                        <Label text="Preparation Mat:" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                                        <Label fx:id="preparationMatLabel" text="Click ingredients to add them here..." 
+                                               style="-fx-text-fill: white; -fx-font-size: 14px;" wrapText="true" maxWidth="300"/>
+                                        <HBox spacing="10" alignment="CENTER">
+                                            <Button fx:id="clearButton" text="Clear" onAction="#handleClear" prefWidth="80"/>
+                                            <Button fx:id="prepareButton" text="Prepare" onAction="#handlePrepare" prefWidth="80"/>
+                                        </HBox>
+                                    </VBox>
+                                </FlowPane>
+                                
+                                <!-- Right side: Remaining 4 ingredient panes in 2x2 grid -->
+                                <VBox spacing="15" alignment="TOP_LEFT">
+                                    <HBox spacing="15">
+                                        <!-- IngredientPane06 -> FlowPane (Eel) -->
+                                        <FlowPane fx:id="ingredientPane06" styleClass="ingredient-pane"
+                                                  prefWidth="110" prefHeight="90" alignment="CENTER"
+                                                  style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                            <VBox alignment="CENTER" spacing="5">
+                                                <Button fx:id="eelButton" text="Eel" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                                <Label fx:id="eelStock" text="10"/>
+                                            </VBox>
+                                        </FlowPane>
+                                        
+                                        <!-- IngredientPane07 -> FlowPane (Avocado) -->
+                                        <FlowPane fx:id="ingredientPane07" styleClass="ingredient-pane"
+                                                  prefWidth="110" prefHeight="90" alignment="CENTER"
+                                                  style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                            <VBox alignment="CENTER" spacing="5">
+                                                <Button fx:id="avocadoButton" text="Avocado" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                                <Label fx:id="avocadoStock" text="15"/>
+                                            </VBox>
+                                        </FlowPane>
+                                    </HBox>
+                                    
+                                    <HBox spacing="15">
+                                        <!-- IngredientPane08 -> FlowPane (Cucumber) -->
+                                        <FlowPane fx:id="ingredientPane08" styleClass="ingredient-pane"
+                                                  prefWidth="110" prefHeight="90" alignment="CENTER"
+                                                  style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                            <VBox alignment="CENTER" spacing="5">
+                                                <Button fx:id="cucumberButton" text="Cucumber" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                                <Label fx:id="cucumberStock" text="20"/>
+                                            </VBox>
+                                        </FlowPane>
+                                        
+                                        <!-- IngredientPane09 -> FlowPane (Carrot/Nori) -->
+                                        <FlowPane fx:id="ingredientPane09" styleClass="ingredient-pane"
+                                                  prefWidth="110" prefHeight="90" alignment="CENTER"
+                                                  style="-fx-background-color: #a8d5a2; -fx-background-radius: 5;">
+                                            <VBox alignment="CENTER" spacing="5">
+                                                <Button fx:id="carrotButton" text="Carrot" styleClass="ingredient-button" onAction="#handleIngredientClick"/>
+                                                <Label fx:id="carrotStock" text="20"/>
+                                            </VBox>
+                                        </FlowPane>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </center>
+            
+            <!-- Bottom: Navigation buttons -->
+            <bottom>
+                <HBox spacing="15" alignment="CENTER">
+                    <padding>
+                        <Insets top="10"/>
+                    </padding>
+                    <!-- Hidden nori button for controller compatibility -->
+                    <Button fx:id="noriButton" text="Nori" styleClass="ingredient-button" onAction="#handleIngredientClick" visible="false" managed="false"/>
+                    <Label fx:id="noriStock" text="20" visible="false" managed="false"/>
+                    
+                    <Button fx:id="restockButton" text="Restock" onAction="#handleGoToRestock" prefWidth="100"/>
+                    <Button fx:id="backButton" text="Back" onAction="#handleBack" prefWidth="100"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </center>
+</BorderPane>
